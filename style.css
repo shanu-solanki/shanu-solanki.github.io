@@ -5200,7 +5200,7 @@ html {
     .brand-name {
         /* font-size: clamp(15px, 4.65vw, 18px); */
         font-size: 22px;
-        margin-left: 7px;
+        /* margin-left: 7px; */
     }
 
     .logo-mark {
@@ -6364,7 +6364,7 @@ html {
     .site-footer .footer-brand .logo-mark {
         width: 46px;
         height: 46px;
-        border-radius: 14px;
+        border-radius: 50px;
     }
 
     .site-footer .footer-brand .brand-emblem {
