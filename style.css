@@ -2156,7 +2156,7 @@ ol {
 }
 
 .logo-mark span:first-child {
-    margin-left: -2px;
+    /* margin-left: -2px; */
 }
 
 .hero-art {
@@ -5206,7 +5206,7 @@ html {
     .logo-mark {
         width: 36px;
         height: 36px;
-        border-radius: 12px;
+        border-radius: 50px;
     }
 
     .logo-mark>.brand-emblem {
@@ -6147,4 +6147,247 @@ html {
 :root[data-palette="ocean"][data-theme="light"] .personal-motto .motto-mark {
     color: var(--action-fill, var(--accent));
     filter: none;
+}
+
+/* ==========================================
+   My Contribution — Toggle Button Fix
+   ========================================== */
+
+.work-body details>summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+
+    width: 100%;
+    min-height: 48px;
+    padding: 8px 0;
+
+    text-align: left;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+/* Perfectly centred circular button */
+
+.work-body details>summary>span {
+    position: static;
+    margin: 0;
+    padding: 0;
+
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+
+    border-radius: 50%;
+    border: none;
+
+    /* Hide existing text-based plus */
+    font-size: 0;
+    line-height: 0;
+
+    color: var(--accent);
+
+    /* Draw a perfectly centred plus */
+    background:
+        linear-gradient(currentColor 0 0) center / 14px 2px no-repeat,
+
+        linear-gradient(currentColor 0 0) center / 2px 14px no-repeat,
+
+        var(--accent-soft);
+
+    transform-origin: center;
+    transition:
+        transform 0.25s ease,
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+/* Expanded state */
+
+.work-body details[open]>summary>span {
+    transform: rotate(45deg);
+}
+
+/* Desktop hover effect */
+
+@media (hover: hover) {
+    .work-body details>summary:hover>span {
+        background-color: var(--action-fill, var(--accent));
+        color: #fbfbfb;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .work-body details>summary>span {
+        transition: none;
+    }
+}
+
+/* ==========================================
+   Footer — Personal Branding
+   ========================================== */
+
+.site-footer .footer-identity {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0;
+    position: relative;
+}
+
+/* Brand alignment */
+
+.site-footer .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 20px;
+    text-decoration: none;
+}
+
+/* Glass logo container */
+
+.site-footer .footer-brand .logo-mark {
+    display: grid;
+    place-items: center;
+
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+
+    border-radius: 50px;
+
+    background: linear-gradient(145deg,
+            rgba(255, 255, 255, 0.12),
+            rgba(255, 255, 255, 0.04));
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    color: var(--footer-highlight);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 6px 18px rgba(0, 0, 0, 0.10);
+
+    transition: transform 0.25s ease;
+}
+
+.site-footer .footer-brand .brand-emblem {
+    width: 30px;
+    height: auto;
+    margin: 0;
+    transform: none;
+}
+
+/* Brand name */
+
+.site-footer .footer-brand .brand-name {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+
+    font-family: var(--font-heading);
+    font-size: clamp(25px, 2vw, 29px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+    color: #FFFFFF;
+}
+
+.site-footer .footer-brand .brand-accent {
+    color: var(--footer-highlight);
+    font-weight: 700;
+}
+
+/* Professional designation */
+
+.site-footer .footer-identity .footer-role {
+    margin: 0;
+
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.7;
+    letter-spacing: -0.01em;
+
+    color: var(--footer-text, #D2DBE7);
+}
+
+/* Personal tagline */
+
+.site-footer .footer-tagline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin: 14px 0 0;
+    padding: 0;
+
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(18px, 1.45vw, 21px);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.5;
+    letter-spacing: 0;
+
+    color: var(--footer-highlight);
+    /* margin-left: 12px; */
+}
+
+/* Subtle hover interaction */
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+
+    .site-footer .footer-brand:hover .logo-mark {
+        transform: translateY(-3px);
+    }
+}
+
+/* Mobile footer */
+
+@media (max-width: 620px) {
+
+    .site-footer .footer-identity {
+        align-items: center;
+        text-align: center;
+    }
+
+    .site-footer .footer-brand {
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .site-footer .footer-brand .logo-mark {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+    }
+
+    .site-footer .footer-brand .brand-emblem {
+        width: 27px;
+    }
+
+    .site-footer .footer-brand .brand-name {
+        font-size: 25px;
+    }
+
+    .site-footer .footer-identity .footer-role {
+        font-size: 14px;
+        max-width: 320px;
+    }
+
+    .site-footer .footer-tagline {
+        justify-content: center;
+        font-size: 18px;
+        margin-top: 12px;
+        gap: 9px;
+    }
+
+    .site-footer .footer-tagline::before {
+        width: 20px;
+    }
 }
