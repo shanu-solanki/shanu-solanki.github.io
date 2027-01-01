@@ -251,7 +251,7 @@ ol {
 
 .brand-name {
     font-family: var(--font-heading);
-    font-size: 22px;
+    font-size: 26px;
     letter-spacing: -.045em;
     font-weight: 800;
 }
@@ -2843,7 +2843,7 @@ html {
     flex-shrink: 0;
     width: 48px;
     height: 48px;
-    border-radius: 15px;
+    border-radius: 50px;
     padding: 0;
     background: linear-gradient(140deg, var(--brand-start), var(--brand-end));
 }
@@ -5198,7 +5198,9 @@ html {
     }
 
     .brand-name {
-        font-size: clamp(15px, 4.65vw, 18px);
+        /* font-size: clamp(15px, 4.65vw, 18px); */
+        font-size: 22px;
+        margin-left: 7px;
     }
 
     .logo-mark {
@@ -5581,13 +5583,13 @@ html {
 /* Hero Brand Logo Enhancement */
 
 .hero-brand-mark {
-    width: 145px;
-    height: 135px;
+    width: 173px;
+    height: 180px;
     margin-bottom: 18px;
 }
 
 .hero-brand-mark .brand-emblem {
-    width: 110px;
+    width: 170px;
 }
 
 /* Tablet View */
@@ -5616,4 +5618,533 @@ html {
     .hero-brand-mark .brand-emblem {
         width: 72px;
     }
+}
+
+/* ==========================================
+   Premium Glass Quote Card
+   ========================================== */
+
+:root[data-palette][data-theme] .personal-motto {
+
+    /* Card colours */
+    --quote-blue: #2865B5;
+    --quote-icon: #3178CE;
+    --quote-ink: #101E34;
+    --quote-line: #8EBDF0;
+    --quote-circle: rgba(120, 185, 245, 0.26);
+    --quote-badge: rgba(255, 255, 255, 0.82);
+
+    /* Layout */
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: min(100%, 430px);
+    padding: 36px 20px;
+    text-align: center;
+
+    /* Glass appearance */
+    border: 2px solid rgba(255, 255, 255, 0.95);
+    border-radius: 27px;
+
+    background:
+        radial-gradient(circle at 101% -7%,
+            var(--quote-circle) 0 24%,
+            transparent 24.4%),
+        radial-gradient(circle at -3% 107%,
+            var(--quote-circle) 0 23%,
+            transparent 23.4%),
+        linear-gradient(140deg,
+            #D5E7FA 0%,
+            #EFF5FD 29%,
+            #F9FBFF 50%,
+            #E9F2FC 73%,
+            #CDE3FA 100%);
+
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 12px 30px rgba(40, 101, 181, 0.13),
+        0 4px 10px rgba(40, 101, 181, 0.12),
+        inset 0 0 18px rgba(255, 255, 255, 0.60);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* ==========================================
+   Floating Quotation Icon
+   ========================================== */
+
+.personal-motto .motto-mark {
+    display: grid;
+    place-items: center;
+    position: static;
+
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+
+    margin: 0 0 16px;
+    padding: 12px 0 0;
+
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+
+    background: var(--quote-badge);
+    color: var(--quote-icon);
+
+    font-family: Georgia, serif;
+    font-size: 54px;
+    font-weight: 700;
+    line-height: 1;
+
+    box-shadow:
+        0 6px 18px rgba(40, 101, 181, 0.10),
+        inset 0 1px 3px rgba(255, 255, 255, 0.65);
+}
+
+
+/* ==========================================
+   Quote Typography
+   ========================================== */
+
+.personal-motto p {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+}
+
+
+/* Believe That... */
+
+.personal-motto .motto-prelude {
+    display: block;
+
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(24px, 3vw, 30px);
+    font-weight: 500;
+    font-style: normal;
+    line-height: 1.35;
+    letter-spacing: -0.025em;
+
+    color: var(--quote-ink);
+}
+
+
+/* I Can, I Will */
+
+.personal-motto .motto-statement {
+    display: block;
+    margin: 0;
+
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+
+    color: var(--quote-blue);
+
+    text-shadow: 0 2px 5px rgba(40, 101, 181, 0.08);
+}
+
+
+/* ==========================================
+   Author Signature
+   ========================================== */
+
+.personal-motto cite {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    margin-top: 23px;
+
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    font-style: normal;
+    line-height: 1.5;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+
+    color: var(--quote-ink);
+}
+
+.personal-motto cite::before,
+.personal-motto cite::after {
+    content: "";
+    display: block;
+
+    width: 36px;
+    height: 1px;
+    border-radius: 10px;
+
+    background: var(--quote-line);
+}
+
+
+/* ==========================================
+   Subtle Desktop Hover
+   ========================================== */
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+
+    :root[data-palette][data-theme] .personal-motto:hover {
+        transform: translateY(-4px);
+
+        box-shadow:
+            0 16px 36px rgba(40, 101, 181, 0.18),
+            0 6px 14px rgba(40, 101, 181, 0.10),
+            inset 0 0 20px rgba(255, 255, 255, 0.40);
+    }
+}
+
+
+/* ==========================================
+   Mobile Optimisation
+   ========================================== */
+
+@media (max-width: 620px) {
+
+    :root[data-palette][data-theme] .personal-motto {
+        padding: 30px 14px;
+        border-radius: 24px;
+    }
+
+    .personal-motto .motto-mark {
+        width: 48px;
+        height: 48px;
+        font-size: 48px;
+        padding-top: 11px;
+        margin-bottom: 15px;
+    }
+
+    .personal-motto .motto-prelude {
+        font-size: clamp(24px, 7.2vw, 29px);
+    }
+
+    .personal-motto .motto-statement {
+        font-size: clamp(30px, 10.5vw, 43px);
+    }
+
+    .personal-motto cite {
+        font-size: 11px;
+        margin-top: 20px;
+        gap: 12px;
+    }
+
+    .personal-motto cite::before,
+    .personal-motto cite::after {
+        width: 32px;
+    }
+}
+
+
+/* ==========================================
+   Dark Mode
+   ========================================== */
+
+:root[data-palette][data-theme="dark"] .personal-motto {
+
+    --quote-blue: #8DBFFF;
+    --quote-icon: #83B9FF;
+    --quote-ink: #EDF5FF;
+    --quote-line: #507EAF;
+    --quote-circle: rgba(91, 159, 242, 0.16);
+    --quote-badge: rgba(255, 255, 255, 0.08);
+
+    border-color: rgba(148, 191, 255, 0.20);
+
+    background:
+        radial-gradient(circle at 101% -7%,
+            var(--quote-circle) 0 24%,
+            transparent 24.4%),
+        radial-gradient(circle at -3% 107%,
+            var(--quote-circle) 0 23%,
+            transparent 23.4%),
+        linear-gradient(140deg,
+            #172E4D,
+            #12233B 45%,
+            #101D32 70%,
+            #1A3556);
+
+    box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.28),
+        inset 0 0 18px rgba(113, 173, 255, 0.06);
+}
+
+:root[data-theme="dark"] .personal-motto .motto-mark {
+    border-color: rgba(148, 191, 255, 0.15);
+
+    box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* ==========================================
+   Quote Card — Dynamic Theme Synchronisation
+   ========================================== */
+
+:root[data-palette][data-theme] .personal-motto {
+
+    /* Exact website theme colours */
+    --quote-blue: var(--accent);
+    --quote-icon: var(--accent);
+    --quote-ink: var(--ink);
+
+    --quote-line: color-mix(in srgb, var(--accent) 45%, transparent);
+
+    --quote-circle: color-mix(in srgb, var(--accent) 14%, transparent);
+
+    --quote-badge: color-mix(in srgb, var(--paper) 90%, transparent);
+
+    /* Dynamic glass background */
+    background:
+        radial-gradient(circle at 101% -7%,
+            var(--quote-circle) 0 24%,
+            transparent 24.4%),
+        radial-gradient(circle at -3% 107%,
+            var(--quote-circle) 0 23%,
+            transparent 23.4%),
+        linear-gradient(140deg,
+            color-mix(in srgb, var(--accent) 14%, var(--paper)) 0%,
+            color-mix(in srgb, var(--accent) 5%, var(--paper)) 29%,
+            color-mix(in srgb, var(--accent) 2%, var(--paper)) 50%,
+            color-mix(in srgb, var(--accent) 7%, var(--paper)) 73%,
+            color-mix(in srgb, var(--accent) 17%, var(--paper)) 100%);
+
+    /* Theme-coloured shadow */
+    box-shadow:
+        0 12px 30px color-mix(in srgb, var(--accent) 13%, transparent),
+        0 4px 10px color-mix(in srgb, var(--accent) 12%, transparent),
+        inset 0 0 18px color-mix(in srgb, var(--paper) 60%, transparent);
+
+    border-color: color-mix(in srgb, var(--paper) 95%, var(--accent));
+}
+
+/* Quotation icon */
+.personal-motto .motto-mark {
+    color: var(--accent);
+
+    box-shadow:
+        0 6px 18px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+/* Believe That... */
+.personal-motto .motto-prelude {
+    color: var(--ink);
+}
+
+/* I Can, I Will */
+.personal-motto .motto-statement {
+    color: var(--accent);
+    text-shadow: none;
+}
+
+/* SHANU */
+.personal-motto cite {
+    color: var(--ink);
+}
+
+/* Decorative signature lines */
+.personal-motto cite::before,
+.personal-motto cite::after {
+    background: var(--quote-line);
+}
+
+/* Theme-aware hover effect */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+
+    :root[data-palette][data-theme] .personal-motto:hover {
+        box-shadow:
+            0 16px 36px color-mix(in srgb, var(--accent) 18%, transparent),
+            0 6px 14px color-mix(in srgb, var(--accent) 10%, transparent);
+    }
+}
+
+/* Vibrant Ocean Glass Quote */
+
+:root[data-palette="ocean"][data-theme="light"] .personal-motto {
+
+    --quote-circle: rgba(68, 158, 239, 0.18);
+    --quote-line: #89BEF0;
+    --quote-badge: rgba(255, 255, 255, 0.88);
+
+    background:
+        radial-gradient(circle at 101% -7%,
+            var(--quote-circle) 0 24%,
+            transparent 24.4%),
+        radial-gradient(circle at -3% 107%,
+            var(--quote-circle) 0 23%,
+            transparent 23.4%),
+        linear-gradient(140deg,
+            #D6ECFF 0%,
+            #EDF6FF 28%,
+            #FAFCFF 50%,
+            #EAF4FF 73%,
+            #CCE6FF 100%);
+
+    border: 2px solid rgba(255, 255, 255, 0.98);
+
+    box-shadow:
+        0 12px 32px rgba(35, 126, 211, 0.14),
+        0 4px 12px rgba(35, 126, 211, 0.12),
+        inset 0 0 20px rgba(255, 255, 255, 0.65);
+}
+
+/* Richer quote text */
+
+:root[data-palette="ocean"][data-theme="light"] .personal-motto .motto-statement {
+    color: var(--accent);
+    filter: saturate(1.25);
+}
+
+/* Brighter quotation icon */
+
+:root[data-palette="ocean"][data-theme="light"] .personal-motto .motto-mark {
+    color: var(--accent);
+    filter: saturate(1.3);
+
+    box-shadow:
+        0 6px 20px rgba(35, 126, 211, 0.14);
+}
+
+/* ==========================================
+   About Me — Visual Refinements
+   ========================================== */
+
+/* Introduction */
+.about-copy .lead {
+    font-size: clamp(18px, 1.45vw, 21px);
+    font-weight: 700;
+    line-height: 1.65;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    text-wrap: pretty;
+}
+
+/* Body paragraphs */
+.about-copy p:not(.lead) {
+    font-size: clamp(16px, 1.2vw, 18px);
+    font-weight: 400;
+    line-height: 1.8;
+    letter-spacing: -0.01em;
+    color: var(--muted);
+    text-wrap: pretty;
+}
+
+/* Consistent paragraph spacing */
+.about-copy p+p {
+    margin-top: 18px;
+}
+
+/* Refined quote card */
+:root[data-palette][data-theme] .personal-motto {
+    border-radius: 24px;
+
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--paper));
+
+    box-shadow:
+        0 8px 24px color-mix(in srgb, var(--accent) 9%, transparent),
+        0 2px 6px color-mix(in srgb, var(--accent) 5%, transparent);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Softer quotation icon */
+.personal-motto .motto-mark {
+    box-shadow:
+        0 4px 14px color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+/* Consistent quote colour */
+:root[data-palette][data-theme] .personal-motto .motto-statement {
+    color: var(--accent);
+    filter: none;
+}
+
+/* Refined hover interaction */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+
+    :root[data-palette][data-theme] .personal-motto:hover {
+        transform: translateY(-3px);
+
+        box-shadow:
+            0 12px 28px color-mix(in srgb, var(--accent) 14%, transparent);
+    }
+}
+
+/* Mobile readability */
+@media (max-width: 620px) {
+
+    .about-copy .lead {
+        font-size: 18px;
+        line-height: 1.6;
+    }
+
+    .about-copy p:not(.lead) {
+        font-size: 16px;
+        line-height: 1.75;
+    }
+
+    .about-copy p+p {
+        margin-top: 16px;
+    }
+
+    :root[data-palette][data-theme] .personal-motto {
+        border-radius: 22px;
+    }
+}
+
+/* Quote card — Match primary button colour */
+
+:root[data-palette="ocean"][data-theme="light"] .personal-motto {
+
+    --quote-base: var(--action-fill, var(--accent));
+
+    --quote-circle: color-mix(in srgb, var(--quote-base) 13%, transparent);
+
+    --quote-line: color-mix(in srgb, var(--quote-base) 45%, white);
+
+    background:
+        radial-gradient(circle at 101% -7%,
+            var(--quote-circle) 0 24%,
+            transparent 24.4%),
+        radial-gradient(circle at -3% 107%,
+            var(--quote-circle) 0 23%,
+            transparent 23.4%),
+        linear-gradient(140deg,
+            color-mix(in srgb, var(--quote-base) 16%, white) 0%,
+            color-mix(in srgb, var(--quote-base) 6%, white) 28%,
+            color-mix(in srgb, var(--quote-base) 2%, white) 50%,
+            color-mix(in srgb, var(--quote-base) 7%, white) 73%,
+            color-mix(in srgb, var(--quote-base) 18%, white) 100%);
+
+    border: 1px solid color-mix(in srgb, var(--quote-base) 18%, white);
+
+    box-shadow:
+        0 8px 24px color-mix(in srgb, var(--quote-base) 10%, transparent),
+        0 2px 8px color-mix(in srgb, var(--quote-base) 6%, transparent);
+}
+
+/* Match quotation icon */
+
+:root[data-palette="ocean"][data-theme="light"] .personal-motto .motto-mark {
+    color: var(--action-fill, var(--accent));
+    filter: none;
 }
